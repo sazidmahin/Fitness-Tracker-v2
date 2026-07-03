@@ -1,0 +1,3 @@
+export default function OnboardingPage() {
+  return <main className="content"><section className="card form-card"><p className="eyebrow">Initial profile</p><h1>Onboarding</h1><label className="field">Current weight kg<input className="input" defaultValue="105" /></label><label className="field">Target weight kg<input className="input" defaultValue="95" /></label><label className="field">Waist in<input className="input" defaultValue="40" /></label><label className="field">Height cm<input className="input" defaultValue="188" /></label><a className="btn btn-primary" href="/dashboard">Save profile</a></section></main>;
+}

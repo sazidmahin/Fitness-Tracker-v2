@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: fitness-tracker-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: "python -m compileall app"
+    startCommand: "python run_server.py"
+    envVars:
+      - key: FITNESS_DB_PATH
+        value: storage/fitness.sqlite3
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        fromService:
+          type: web
+          name: fitness-tracker-api
+          property: port
+      - key: APP_TIMEZONE
+        value: Asia/Dhaka
+      - key: MAX_PROGRESS_PHOTO_BYTES
+        value: 5242880
+      - key: LOCAL_STORAGE_ROOT
+        value: storage/uploads/progress-photos
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
